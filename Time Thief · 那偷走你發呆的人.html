@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Time Thief · 那偷走你發呆的人 — Ghost Bean</title>
+  <meta name="description" content="《Time Thief · 那偷走你發呆的人》by Ghost Bean — 獨立出版級線上沉浸式閱讀微網站。" />
+  <meta name="theme-color" content="#0C0E12" />
+
+  <!-- Google Fonts: Noto Serif TC, Cormorant Garamond, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+TC:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. Design Tokens & 3 Crafted Literary Themes
+       ========================================================================== */
+    :root {
+      /* Default Theme: 黑沙灘 (Obsidian Dark) */
+      --bg-base: #0C0E12;
+      --bg-surface: rgba(16, 19, 25, 0.84);
+      --bg-surface-solid: #12151B;
+      --bg-elevated: rgba(22, 26, 34, 0.94);
+      --text-primary: #D9DDE3;
+      --text-secondary: #8F97A4;
+      --text-muted: #5C6472;
+      --accent-sakura: #E8A5B5;
+      --accent-sakura-dim: rgba(232, 165, 181, 0.14);
+      --accent-crimson: #E03E3E;
+      --accent-crimson-glow: rgba(224, 62, 62, 0.35);
+      --accent-dawn: #E5B96F;
+      --border-hairline: rgba(217, 221, 227, 0.09);
+      --border-strong: rgba(217, 221, 227, 0.18);
+      --shadow-panel: 0 18px 48px rgba(0, 0, 0, 0.52);
+
+      /* Editorial Typography */
+      --font-serif-tc: "Noto Serif TC", "Songti TC", "PMingLiU", "Source Han Serif TC", Georgia, serif;
+      --font-display: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --reader-size: 18px;
+      --reader-line-height: 2.05;
+      --reader-indent: 2em;
+      --bar-height: 56px;
+    }
+
+    [data-theme="bookstore"] {
+      /* Theme 2: 溯書店 (Warm Archival Paper) */
+      --bg-base: #F4EFE6;
+      --bg-surface: rgba(244, 239, 230, 0.88);
+      --bg-surface-solid: #EFE8DC;
+      --bg-elevated: rgba(250, 246, 239, 0.96);
+      --text-primary: #262320;
+      --text-secondary: #5F5850;
+      --text-muted: #8C847A;
+      --accent-sakura: #C46B82;
+      --accent-sakura-dim: rgba(196, 107, 130, 0.12);
+      --accent-crimson: #C22F2F;
+      --accent-crimson-glow: rgba(194, 47, 47, 0.22);
+      --accent-dawn: #B07D2B;
+      --border-hairline: rgba(38, 35, 32, 0.1);
+      --border-strong: rgba(38, 35, 32, 0.2);
+      --shadow-panel: 0 16px 40px rgba(42, 34, 24, 0.12);
+    }
+
+    [data-theme="slate"] {
+      /* Theme 3: 鉛灰霧 (Soft Slate Grey) */
+      --bg-base: #1C2026;
+      --bg-surface: rgba(28, 32, 38, 0.86);
+      --bg-surface-solid: #232830;
+      --bg-elevated: rgba(38, 43, 52, 0.95);
+      --text-primary: #CFD5DE;
+      --text-secondary: #929BA8;
+      --text-muted: #66707E;
+      --accent-sakura: #E5A0B0;
+      --accent-sakura-dim: rgba(229, 160, 176, 0.14);
+      --accent-crimson: #E04B4B;
+      --accent-crimson-glow: rgba(224, 75, 75, 0.32);
+      --accent-dawn: #E2B872;
+      --border-hairline: rgba(207, 213, 222, 0.1);
+      --border-strong: rgba(207, 213, 222, 0.2);
+      --shadow-panel: 0 18px 44px rgba(0, 0, 0, 0.42);
+    }
+
+    /* ==========================================================================
+       2. Base Reset & Atmospheric Layers
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-serif-tc);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      transition: background-color 0.45s ease, color 0.45s ease;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Full-Screen Story-Synced Particle Canvas */
+    #atmosphere-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.42;
+      transition: opacity 0.6s ease;
+    }
+
+    body.particles-off #atmosphere-canvas {
+      opacity: 0;
+    }
+
+    /* Chapter 3 Crimson Tension Glow (Top) */
+    .ambient-crimson-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 36vh;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(ellipse 75% 65% at 50% 0%, rgba(224, 62, 62, 0.16), transparent 72%);
+      opacity: 0;
+      transition: opacity 1.1s ease;
+    }
+
+    body.scene-ch3 .ambient-crimson-glow {
+      opacity: 1;
+    }
+
+    /* Chapter 4 Golden Dawn Sunbeam (Blooms past midpoint of Ch 4) */
+    .ambient-dawn-beam {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 55vh;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(ellipse 80% 70% at 50% -10%, rgba(229, 185, 111, 0.24), rgba(229, 185, 111, 0.06) 45%, transparent 78%);
+      opacity: 0;
+      transition: opacity 1.6s ease;
+    }
+
+    body.dawn-bloom .ambient-dawn-beam {
+      opacity: 1;
+    }
+
+    /* Crystalline Vignette when Time Freeze is Active */
+    .freeze-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      box-shadow: inset 0 0 90px rgba(232, 165, 181, 0.14), inset 0 0 2px rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(232, 165, 181, 0.16);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    body.time-frozen .freeze-vignette {
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       3. Minimal Auto-Hiding Top Bar
+       ========================================================================== */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--bar-height);
+      background: var(--bg-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-hairline);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      transform: translateY(0);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease;
+    }
+
+    .top-bar.bar-hidden {
+      transform: translateY(-100%);
+    }
+
+    .bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .bar-chapter-label {
+      font-size: 0.84rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 220px;
+    }
+
+    .bar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .bar-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-serif-tc);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .bar-btn:hover {
+      border-color: var(--accent-sakura);
+      color: var(--accent-sakura);
+      background: var(--accent-sakura-dim);
+    }
+
+    .bar-btn.active {
+      border-color: var(--accent-sakura);
+      color: var(--accent-sakura);
+      background: var(--accent-sakura-dim);
+    }
+
+    /* Freeze / Status Pill */
+    .freeze-btn {
+      border-radius: 999px;
+      padding: 0 12px;
+      border-color: var(--border-strong);
+    }
+
+    .bar-clock {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      padding-left: 6px;
+      border-left: 1px solid var(--border-hairline);
+      letter-spacing: 0.04em;
+    }
+
+    body.scene-ch3 .bar-clock,
+    body.time-frozen .bar-clock {
+      color: var(--accent-crimson);
+      text-shadow: 0 0 8px var(--accent-crimson-glow);
+      font-weight: 500;
+    }
+
+    body.time-frozen .freeze-btn {
+      border-color: var(--accent-sakura);
+      background: var(--accent-sakura-dim);
+      color: var(--accent-sakura);
+    }
+
+    /* Slim Reading Progress Bar */
+    .progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: transparent;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-sakura);
+      transition: width 0.1s linear;
+    }
+
+    /* ==========================================================================
+       4. Full-Viewport Book Cover Hero
+       ========================================================================== */
+    .page-shell {
+      position: relative;
+      z-index: 10;
+    }
+
+    .cover-hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 84px 24px 48px;
+      position: relative;
+    }
+
+    .cover-inner {
+      max-width: 640px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cover-sakura {
+      width: 46px;
+      height: 46px;
+      margin-bottom: 24px;
+      opacity: 0.88;
+    }
+
+    .cover-timestamp {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      color: var(--text-muted);
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 28px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .cover-timestamp:hover {
+      border-color: var(--accent-sakura);
+      color: var(--accent-sakura);
+    }
+
+    body.time-frozen .cover-timestamp {
+      color: var(--accent-crimson);
+      border-color: rgba(224, 62, 62, 0.4);
+    }
+
+    .cover-title-en {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 8vw, 4.8rem);
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      line-height: 1.08;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      padding-left: 0.22em; /* Optical centering for letter-spacing */
+    }
+
+    .cover-title-zh {
+      font-family: var(--font-serif-tc);
+      font-size: clamp(1.15rem, 3.2vw, 1.55rem);
+      font-weight: 300;
+      letter-spacing: 0.34em;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+      padding-left: 0.34em;
+    }
+
+    .cover-rule {
+      width: 1px;
+      height: 38px;
+      background: linear-gradient(to bottom, transparent, var(--accent-sakura), transparent);
+      margin-bottom: 18px;
+      opacity: 0.75;
+    }
+
+    .cover-author {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.08rem;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .cover-meta {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+    }
+
+    .cover-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    .btn-read-primary {
+      padding: 12px 32px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-sakura);
+      background: var(--accent-sakura-dim);
+      color: var(--text-primary);
+      font-family: var(--font-serif-tc);
+      font-size: 0.94rem;
+      letter-spacing: 0.18em;
+      cursor: pointer;
+      transition: all 0.28s ease;
+    }
+
+    .btn-read-primary:hover {
+      background: rgba(232, 165, 181, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .btn-resume-subtle {
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-serif-tc);
+      font-size: 0.86rem;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: none;
+    }
+
+    .btn-resume-subtle.visible {
+      display: inline-flex;
+    }
+
+    .btn-resume-subtle:hover {
+      color: var(--text-primary);
+      border-color: var(--text-secondary);
+    }
+
+    /* Subtle Chapter Index Strip */
+    .cover-index-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 18px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-hairline);
+      width: 100%;
+    }
+
+    .strip-link {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      padding: 4px 2px;
+    }
+
+    .strip-link:hover {
+      color: var(--accent-sakura);
+    }
+
+    /* ==========================================================================
+       5. Editorial Reading Column
+       ========================================================================== */
+    .book-body {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px 24px 96px;
+    }
+
+    .chapter-section {
+      padding-top: 48px;
+      scroll-margin-top: 68px;
+    }
+
+    .chapter-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .chapter-vertical-rule {
+      width: 1px;
+      height: 32px;
+      background: linear-gradient(to bottom, transparent, var(--accent-sakura));
+      margin-bottom: 16px;
+      opacity: 0.7;
+    }
+
+    .chapter-numeral {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.98rem;
+      letter-spacing: 0.26em;
+      color: var(--accent-sakura);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .chapter-heading {
+      font-family: var(--font-serif-tc);
+      font-size: clamp(1.38rem, 4vw, 1.78rem);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .chapter-prose {
+      font-family: var(--font-serif-tc);
+      font-size: var(--reader-size);
+      line-height: var(--reader-line-height);
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    .chapter-prose p {
+      margin-bottom: 1.45em;
+      text-indent: var(--reader-indent);
+      text-align: justify;
+      text-justify: inter-ideograph;
+    }
+
+    /* Special In-Text Countdown Typography (Chapter 3) */
+    .countdown-inline {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 0.9em;
+      color: var(--accent-crimson);
+      text-shadow: 0 0 10px var(--accent-crimson-glow);
+      letter-spacing: 0.06em;
+      padding: 0 3px;
+    }
+
+    /* Dramatic Centered Cinematic Beat for 00:00:01 */
+    .cinematic-beat {
+      text-indent: 0 !important;
+      text-align: center !important;
+      margin: 2.2em 0 !important;
+      padding: 20px 16px;
+      border-top: 1px solid rgba(224, 62, 62, 0.22);
+      border-bottom: 1px solid rgba(224, 62, 62, 0.22);
+      background: radial-gradient(ellipse at center, rgba(224, 62, 62, 0.08), transparent 72%);
+    }
+
+    .cinematic-beat-num {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--accent-crimson);
+      text-shadow: 0 0 18px var(--accent-crimson-glow);
+      margin-bottom: 4px;
+    }
+
+    .cinematic-beat-sub {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.28em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* Delicate Sakura Chapter Divider */
+    .sakura-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 64px 0 24px;
+      opacity: 0.65;
+    }
+
+    .sakura-divider::before,
+    .sakura-divider::after {
+      content: "";
+      height: 1px;
+      width: 56px;
+      background: linear-gradient(to right, transparent, var(--border-strong), transparent);
+    }
+
+    .sakura-divider svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent-sakura);
+    }
+
+    /* ==========================================================================
+       6. Ending Colophon
+       ========================================================================== */
+    .colophon {
+      margin-top: 72px;
+      padding: 48px 24px 36px;
+      border-top: 1px solid var(--border-hairline);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .colophon-sakura {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 18px;
+      color: var(--accent-sakura);
+    }
+
+    .colophon-fin {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.25rem;
+      letter-spacing: 0.18em;
+      color: var(--accent-dawn);
+      margin-bottom: 10px;
+    }
+
+    .colophon-credit {
+      font-size: 0.84rem;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+    }
+
+    .colophon-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .colophon-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-serif-tc);
+      font-size: 0.84rem;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .colophon-btn:hover {
+      border-color: var(--accent-sakura);
+      color: var(--accent-sakura);
+      background: var(--accent-sakura-dim);
+    }
+
+    /* ==========================================================================
+       7. TOC Drawer & Settings Popover
+       ========================================================================== */
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(3px);
+      z-index: 65;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .overlay-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .toc-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 296px;
+      max-width: 84vw;
+      background: var(--bg-surface-solid);
+      border-right: 1px solid var(--border-strong);
+      z-index: 75;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: var(--shadow-panel);
+    }
+
+    .toc-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 16px;
+    }
+
+    .drawer-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: 0.18em;
+      color: var(--text-primary);
+    }
+
+    .toc-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toc-link {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--accent-sakura-dim);
+    }
+
+    .toc-link.active {
+      background: var(--accent-sakura-dim);
+      border-color: rgba(232, 165, 181, 0.35);
+    }
+
+    .toc-num {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .toc-link.active .toc-num {
+      color: var(--accent-sakura);
+    }
+
+    .toc-name {
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      letter-spacing: 0.06em;
+    }
+
+    .settings-panel {
+      position: fixed;
+      top: calc(var(--bar-height) + 10px);
+      right: 16px;
+      width: 300px;
+      max-width: calc(100vw - 32px);
+      background: var(--bg-elevated);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 18px;
+      z-index: 75;
+      box-shadow: var(--shadow-panel);
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .settings-panel.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .panel-section {
+      margin-bottom: 16px;
+    }
+
+    .panel-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .panel-label {
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .option-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .option-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .option-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .opt-btn {
+      padding: 7px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-serif-tc);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .opt-btn.active {
+      border-color: var(--accent-sakura);
+      background: var(--accent-sakura-dim);
+      color: var(--accent-sakura);
+    }
+
+    /* Poetic Toast */
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--bg-elevated);
+      border: 1px solid rgba(232, 165, 181, 0.45);
+      color: var(--text-primary);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      box-shadow: var(--shadow-panel);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       8. Responsive Adjustments (Mobile & iPhone Safari Friendly)
+       ========================================================================== */
+    @media (max-width: 600px) {
+      .top-bar {
+        padding: 0 10px;
+      }
+      .bar-chapter-label {
+        max-width: 110px;
+        font-size: 0.76rem;
+      }
+      .btn-text-desktop {
+        display: none;
+      }
+      .bar-btn {
+        padding: 0 8px;
+      }
+      .freeze-btn {
+        padding: 0 9px;
+      }
+      .book-body {
+        padding: 28px 18px 80px;
+      }
+    }
+  </style>
+</head>
+<body class="scene-prologue">
+  <!-- Dynamic Chapter-Aware Atmosphere Canvas -->
+  <canvas id="atmosphere-canvas" aria-hidden="true"></canvas>
+
+  <!-- Story-Synced Ambient Lighting Overlays -->
+  <div class="ambient-crimson-glow" aria-hidden="true"></div>
+  <div class="ambient-dawn-beam" aria-hidden="true"></div>
+  <div class="freeze-vignette" aria-hidden="true"></div>
+
+  <!-- Minimal Auto-Hiding Top Bar -->
+  <header id="top-bar" class="top-bar">
+    <div class="bar-left">
+      <button id="toc-open-btn" class="bar-btn" aria-label="開啟目錄">
+        <span>☰</span>
+        <span class="btn-text-desktop">目錄</span>
+      </button>
+      <span id="bar-chapter-label" class="bar-chapter-label">Time Thief</span>
+    </div>
+
+    <div class="bar-right">
+      <button id="freeze-toggle-btn" class="bar-btn freeze-btn" aria-pressed="false" title="快捷鍵 T：進入時間縫隙">
+        <span id="freeze-label">進入時間縫隙</span>
+        <span id="bar-clock" class="bar-clock">00:00:00</span>
+      </button>
+
+      <button id="sound-toggle-btn" class="bar-btn" aria-pressed="false" title="環境聲景（雨聲／海浪／掛鐘）">
+        <span id="sound-icon">🔇</span>
+      </button>
+
+      <button id="settings-open-btn" class="bar-btn" aria-label="閱讀設定" title="排版與主題設定">
+        <span>Aa</span>
+      </button>
+    </div>
+
+    <div class="progress-track" aria-hidden="true">
+      <div id="reading-progress" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Backdrop for Drawer / Settings -->
+  <div id="overlay-backdrop" class="overlay-backdrop"></div>
+
+  <!-- Slide-out Table of Contents Drawer -->
+  <nav id="toc-drawer" class="toc-drawer" aria-label="章節目錄">
+    <div class="drawer-head">
+      <span class="drawer-title">CONTENTS</span>
+      <button id="toc-close-btn" class="bar-btn" aria-label="關閉目錄">✕</button>
+    </div>
+    <ul class="toc-items">
+      <li><a class="toc-link active" href="#prologue" data-target="prologue"><span class="toc-num">Prologue</span><span class="toc-name">楔子：時間的盡頭</span></a></li>
+      <li><a class="toc-link" href="#ch1" data-target="ch1"><span class="toc-num">Chapter I</span><span class="toc-name">第一章：竊賊與時間的縫隙</span></a></li>
+      <li><a class="toc-link" href="#ch2" data-target="ch2"><span class="toc-num">Chapter II</span><span class="toc-name">第二章：時間差裡的戀愛</span></a></li>
+      <li><a class="toc-link" href="#ch3" data-target="ch3"><span class="toc-num">Chapter III</span><span class="toc-name">第三章：絕命倒數與時間的深淵</span></a></li>
+      <li><a class="toc-link" href="#ch4" data-target="ch4"><span class="toc-num">Chapter IV</span><span class="toc-name">第四章：黑沙灘的重逢</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- Typography & Theme Settings Panel -->
+  <aside id="settings-panel" class="settings-panel" aria-label="閱讀設定">
+    <div class="panel-section">
+      <span class="panel-label">閱讀主題</span>
+      <div class="option-grid-3">
+        <button class="opt-btn" data-theme-opt="obsidian">黑沙灘</button>
+        <button class="opt-btn" data-theme-opt="bookstore">溯書店</button>
+        <button class="opt-btn" data-theme-opt="slate">鉛灰霧</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <span class="panel-label">字級大小</span>
+      <div class="option-grid-4">
+        <button class="opt-btn" data-size-opt="16">16px</button>
+        <button class="opt-btn" data-size-opt="18">18px</button>
+        <button class="opt-btn" data-size-opt="20">20px</button>
+        <button class="opt-btn" data-size-opt="22">22px</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <span class="panel-label">行距</span>
+      <div class="option-grid-2">
+        <button class="opt-btn" data-lh-opt="1.9">標準 1.9</button>
+        <button class="opt-btn" data-lh-opt="2.15">舒展 2.15</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <span class="panel-label">段落首行縮排</span>
+      <div class="option-grid-2">
+        <button class="opt-btn" data-indent-opt="on">開啟 (2em)</button>
+        <button class="opt-btn" data-indent-opt="off">關閉</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <span class="panel-label">背景氛圍粒子</span>
+      <div class="option-grid-2">
+        <button class="opt-btn" data-particles-opt="on">開啟</button>
+        <button class="opt-btn" data-particles-opt="off">關閉</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Literary Page Shell -->
+  <main class="page-shell">
+    <!-- Full-Viewport Book Cover Hero -->
+    <section id="cover" class="cover-hero" data-scene="prologue" data-label="Time Thief">
+      <div class="cover-inner">
+        <!-- Delicate Hand-Drawn Ink Sakura Blossom SVG -->
+        <svg class="cover-sakura" viewBox="0 0 100 100" fill="none" stroke="var(--accent-sakura)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M50 47 C43 32, 39 17, 47 12 C50 17, 50 17, 53 12 C61 17, 57 32, 50 47 Z" />
+          <path d="M52 49 C66 39, 79 33, 86 40 C82 45, 82 45, 88 48 C84 57, 69 55, 52 49 Z" />
+          <path d="M51 52 C64 62, 74 75, 67 84 C62 80, 62 80, 60 87 C50 86, 48 70, 51 52 Z" />
+          <path d="M49 52 C36 62, 26 75, 33 84 C38 80, 38 80, 40 87 C50 86, 52 70, 49 52 Z" />
+          <path d="M48 49 C34 39, 21 33, 14 40 C18 45, 18 45, 12 48 C16 57, 31 55, 48 49 Z" />
+          <circle cx="50" cy="50" r="2.6" fill="var(--accent-sakura)" fill-opacity="0.4" />
+        </svg>
+
+        <div id="cover-clock" class="cover-timestamp" title="點擊進入時間縫隙">00:00:00</div>
+
+        <h1 class="cover-title-en">TIME THIEF</h1>
+        <p class="cover-title-zh">那偷走你發呆的人</p>
+
+        <div class="cover-rule" aria-hidden="true"></div>
+
+        <p class="cover-author">Ghost Bean</p>
+        <p class="cover-meta">約 12 分鐘 · 5,200 字</p>
+
+        <div class="cover-actions">
+          <button id="start-reading-btn" class="btn-read-primary" type="button">開始閱讀</button>
+          <button id="resume-reading-btn" class="btn-resume-subtle" type="button">回到上次閱讀處</button>
+        </div>
+
+        <nav class="cover-index-strip" aria-label="快速章節導覽">
+          <a class="strip-link" href="#prologue">楔子</a>
+          <a class="strip-link" href="#ch1">第一章</a>
+          <a class="strip-link" href="#ch2">第二章</a>
+          <a class="strip-link" href="#ch3">第三章</a>
+          <a class="strip-link" href="#ch4">第四章</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Complete Unabridged Book Content -->
+    <article class="book-body">
+
+      <!-- 楔子 -->
+      <section id="prologue" class="chapter-section" data-scene="prologue" data-label="楔子：時間的盡頭">
+        <header class="chapter-head">
+          <div class="chapter-vertical-rule" aria-hidden="true"></div>
+          <span class="chapter-numeral">Prologue</span>
+          <h2 class="chapter-heading">楔子：時間的盡頭</h2>
+        </header>
+        <div class="chapter-prose">
+          <p>冰冷。這是徐塵恢復意識時的第一個感覺。刺骨的寒意伴隨著粗糙的觸感從身下傳來，像是無數細小的砂礫在輕輕摩擦著他的皮膚。</p>
+          <p>他緩緩地睜開眼睛，視線起初是一片模糊的灰暗，隨後漸漸對焦。天空是鉛灰色的，厚重的雲層如同巨大的鐵幕低垂在頭頂，沒有太陽，也沒有飛鳥。耳邊傳來震耳欲聾的轟鳴聲，那是狂暴的海浪在瘋狂地拍打著海岸。</p>
+          <p>徐塵費力地支撐起身體，動作遲緩得像是一個行將就木的老人。他低下頭，愕然發現自己全身赤裸，未著寸縷。他的目光落在自己的雙手上——那是一雙蒼白、沒有血色的手，皮膚失去了應有的彈性。一陣冷風吹過，遮擋了他視線的幾縷髮絲在風中狂舞。</p>
+          <p>他下意識地伸手抓住了那幾縷頭髮，拿到眼前。是白色的。純粹的、毫無生機的雪白。</p>
+          <p>「我是誰？」他的喉嚨裡發出乾啞破碎的聲音，像生鏽的齒輪在艱難摩擦。大腦裡一片空白，彷彿被人用極其粗暴的手法將所有的記憶都強行剝離、格式化。沒有名字，沒有過去，只有一種深入骨髓的悲傷和空虛在胸腔裡回蕩。</p>
+          <p>他茫然地環顧四周。腳下，是一望無際的黑色沙灘。黑色的砂礫如同碾碎的黑曜石，在鉛灰色的天光下泛著幽暗、冰冷的光澤。這片黑沙灘像是一個被世界遺忘的放逐之地，除了黑與灰，再也沒有第三種顏色。</p>
+          <p>他搖晃著站了起來，海風如刀般割裂著他的皮膚。他不知道自己為什麼會在這裡，不知道自己為什麼會赤裸，更不知道自己那滿頭的白髮從何而來。但他隱隱感覺到，胸口那個空洞洞的地方，似乎丟失了一件比生命還要重要的東西。</p>
+          <p>遠處的黑沙與白浪交界處，似乎站著一個模糊的影子。徐塵的大腦還在宕機，但他的雙腿卻不受控制地、本能地朝著那個方向邁出了第一步。在他的記憶徹底甦醒之前，這個世界的時間，曾為他停滯過無數次。</p>
+        </div>
+      </section>
+
+      <div class="sakura-divider" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 11 C10 7, 9 4, 11 3 C12 4, 12 4, 13 3 C15 4, 14 7, 12 11 Z M13 12 C16 10, 19 8, 21 10 C20 11, 20 11, 21 12 C20 14, 16 13, 13 12 Z M12 13 C15 15, 17 18, 16 20 C15 19, 15 19, 14 21 C12 21, 11 17, 12 13 Z M11 13 C8 15, 6 18, 7 20 C8 19, 8 19, 9 21 C11 21, 12 17, 11 13 Z M11 12 C8 10, 5 8, 3 10 C4 11, 4 11, 3 12 C4 14, 8 13, 11 12 Z"/></svg>
+      </div>
+
+      <!-- 第一章 -->
+      <section id="ch1" class="chapter-section" data-scene="ch1" data-label="第一章：竊賊與時間的縫隙">
+        <header class="chapter-head">
+          <div class="chapter-vertical-rule" aria-hidden="true"></div>
+          <span class="chapter-numeral">Chapter I</span>
+          <h2 class="chapter-heading">第一章：竊賊與時間的縫隙</h2>
+        </header>
+        <div class="chapter-prose">
+          <p>在失去所有記憶的很久很久以前，徐塵是一個賊。他不是偷金銀財寶，也不是偷商業機密。他偷的，是世界上最公平、也最無情的東西——時間。</p>
+          <p>每個人都有發呆的時候。也許是在擁擠的地鐵上看著窗外飛馳的廣告牌出神，也許是聽著無聊的會議報告時目光渙散，又也許是在喝咖啡時看著升騰的熱氣陷入了大腦的空白。人類的神經科學將這稱為「走神」，是大腦的休息機制。</p>
+          <p>但對於徐塵來說，這是上帝在時間法則上留下的後門。每當有人在他的視野範圍內「發呆」時，徐塵就能感知到一種奇特的波動。只要他願意，他就可以在那個人意識抽離的瞬間，強行「擠入」對方的時間線，占用這短暫的幾秒鐘。</p>
+          <p>在這個過程中，對於那個發呆的人來說，外界的時間流速會變得極其緩慢，幾乎接近於靜止。現實世界的一秒鐘，在徐塵占用的空間裡，可以被無限拉長成一個小時，甚至一天。徐塵可以在這個被拉長的、靜止的世界裡自由行動，去做他想做的事情。</p>
+          <p>而當徐塵離開，那個人回過神來時，只會有一種突然「一愣」的感覺，像是在夢中踩空了台階，身體猛地一顫。他們完全不會記得在自己發呆的這段時間裡，徐塵借用他們的時間軸做了什麼，因為在這個過程中，除了徐塵，整個世界都是被按下極慢播放鍵的錄像帶。被占用期間的記憶，甚至連潛意識都不會留下，會被徹底清除。</p>
+          <p>靠著這個能力，徐塵在城市裡活得像一個幽靈。他可以用別人發呆的一秒鐘，在靜止的雨幕中穿過無人的街道；他可以在別人出神盯著屏幕的時候，悠閒地閱讀完一本厚厚的書籍。他以為自己會帶著這個秘密，在這座喧囂卻又對他而言無比死寂的城市裡孤獨地度過一生。直到那天，在梧桐路的一家名為「溯」的獨立書店裡，他遇到了惠洛。</p>
+          <p>那天下午下著暴雨，書店裡人不多。惠洛坐在靠窗的位置，面前放著一杯熱氣騰騰的紅茶。她穿著一件米白色的針織衫，長髮柔順地披在肩頭。不知是因為雨聲太催眠，還是書裡的內容太晦澀，她的眼神漸漸失去了焦點，盯著窗外玻璃上蜿蜒而下的雨滴，陷入了深度的發呆。</p>
+          <p>幾乎是本能地，徐塵感受到了那種熟悉的波動。他當時正站在書架後，因為無聊，便跨入了惠洛的時間縫隙。世界瞬間安靜了下來。窗外的暴雨定格在半空中，千萬滴雨水像是一顆顆懸浮的水晶；店裡的掛鐘秒針停在了兩個數字之間，不再發出滴答聲；甚至連惠洛杯子裡升騰的熱氣，都凝固成了變幻的形狀。</p>
+          <p>徐塵從書架後走出來，來到她的桌前。他看著這個彷彿被施了定身法的女孩，安靜、清冷。他注意到惠洛手肘邊緣，幾張寫滿了字的便箋紙正處於滑落的邊緣。在正常時間裡，這幾張紙半秒後就會掉在地上。徐塵伸出手，將那些便箋紙輕輕推回了桌面中央。出於一種惡作劇般的心態，或者說是漫長孤獨中突然湧起的一絲表達欲，他拿起桌上的筆，在最上面的一張便箋紙的空白處，快速畫了一朵小小的、正在綻放的櫻花。</p>
+          <p>做完這一切，徐塵退回了書架後，解除了時間占用。「嘩——」雨聲瞬間重新占據了聽覺，秒針繼續走動。惠洛猛地打了一個激靈，眼神重新聚焦，她似乎對自己突然的走神感到有些好笑，搖了搖頭。然而，當她的目光落在桌面上的便箋紙時，她愣住了。那朵櫻花靜靜地躺在那裡，墨跡甚至還有些微微濕潤。</p>
+          <p>惠洛沒有像常人那樣驚慌失措地四處張望，也沒有以為是誰的惡作劇。她只是死死地盯著那朵櫻花，然後緩緩轉過頭，目光如同帶有雷達一般，精準地穿過了兩排書架的縫隙，鎖定了正準備悄悄離開的徐塵。她的眼神裡沒有恐懼，只有一種深深的疑惑和一種難以言喻的震撼。她站起身，繞過書架，直直地走到徐塵面前。</p>
+          <p>「我們……」惠洛看著他，聲音有些乾澀，「是不是在哪裡見過？」</p>
+          <p>徐塵的心臟猛地漏跳了一拍。按照法則，被占用時間的人絕對不可能有任何記憶。「我不認識你。」徐塵故作鎮定地回答。</p>
+          <p>「不對。」惠洛皺起眉頭，手指輕輕按在自己的太陽穴上，「我沒有見過你，但我……感覺到了你。剛才那一瞬間，我好像做了一個很長很長的夢。夢裡我在一條停滯的河邊，然後有人走過來，在我的手邊畫了一朵花。那種感覺，那種『既視感』，太強烈了。」她抬起頭，眼睛明亮得嚇人：「是你，對不對？」</p>
+          <p>那是徐塵二十多年的人生裡，第一次被人從時間的縫隙中揪出來。特殊的人，在特殊的頻率下，能在夢境或者特定的熟悉場景中，捕捉到時間被篡改後留下的漣漪——強烈的既視感（Déjà vu）。惠洛，就是那個能感受到徐塵留下的時間漣漪的人。</p>
+        </div>
+      </section>
+
+      <div class="sakura-divider" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 11 C10 7, 9 4, 11 3 C12 4, 12 4, 13 3 C15 4, 14 7, 12 11 Z M13 12 C16 10, 19 8, 21 10 C20 11, 20 11, 21 12 C20 14, 16 13, 13 12 Z M12 13 C15 15, 17 18, 16 20 C15 19, 15 19, 14 21 C12 21, 11 17, 12 13 Z M11 13 C8 15, 6 18, 7 20 C8 19, 8 19, 9 21 C11 21, 12 17, 11 13 Z M11 12 C8 10, 5 8, 3 10 C4 11, 4 11, 3 12 C4 14, 8 13, 11 12 Z"/></svg>
+      </div>
+
+      <!-- 第二章 -->
+      <section id="ch2" class="chapter-section" data-scene="ch2" data-label="第二章：時間差裡的戀愛">
+        <header class="chapter-head">
+          <div class="chapter-vertical-rule" aria-hidden="true"></div>
+          <span class="chapter-numeral">Chapter II</span>
+          <h2 class="chapter-heading">第二章：時間差裡的戀愛</h2>
+        </header>
+        <div class="chapter-prose">
+          <p>兩個孤獨的靈魂，因為一個時間的漏洞而產生了致命的吸引力。他們的相愛幾乎是順理成章的，卻又充滿了奇幻的色彩。別人談戀愛是在電影院、餐廳、遊樂場，而徐塵和惠洛的戀愛，一半在現實，一半在被偷走的時間裡。</p>
+          <p>每當惠洛感到疲憊，或者在安靜的午後看書看累了陷入發呆時，徐塵就會悄然潛入。他會在靜止的世界裡，幫她把滑落的毯子蓋好；他會在周圍人定格的目光中，俯下身，輕輕吻過她因為發呆而微張的嘴唇；他會在滿天飄浮的雪花中，用極慢的時間堆好一個小雪人放在她的窗台上，並在雪人的胸口刻下一朵小小的櫻花，然後退回現實。</p>
+          <p>當惠洛從「突然一愣」中醒來時，她總是能立刻察覺到周圍的細微變化。她會摸著嘴唇上殘留的溫度，看著窗台上的雪人，露出心領神會的甜美微笑。她會在當晚的夢裡，以一種極其模糊卻又浪漫的第三視角，看到徐塵在靜止的雪中為她忙碌的身影。</p>
+          <p>「你是個時間的強盜，」有一天，惠洛躺在徐塵的懷裡，把玩著他的手指，笑著說，「但你只偷走了我的時間，用來愛我。」</p>
+          <p>徐塵收緊了手臂，將下巴抵在她的頭頂：「如果可以，我想偷走全世界的時間，讓妳永遠不用面對那些煩惱。」這句原本是情話的誓言，卻在不久的將來，變成了一場慘烈的現實。</p>
+          <p>愛情的懸疑色彩，往往伴隨著未知的陰影。這座城市裡，並不只有徐塵一個「異類」，也並不只有惠洛一個「敏感者」。近半年來，城市裡發生了一系列詭異的失蹤案與意外死亡案。死者或失蹤者，無一例外都有一個共同點——他們都是像惠洛一樣，具有極強「既視感」和潛意識感知能力的人。</p>
+          <p>警方束手無策，因為所有的現場都毫無破綻，彷彿是死神親自設計的意外。但徐塵知道不是。在陪惠洛去過一次案發現場附近後，徐塵在空氣中聞到了「時間被極度扭曲」後殘留的焦糊味。有人，或者說有一種存在，在獵殺這些能感知時間異常的人。那些人被稱為「時間清道夫」，他們認為世界的絕對秩序不允許被任何人感知到漏洞，而惠洛這樣的敏感者，就是必須被清除的 Bug。</p>
+          <p>危險開始向惠洛逼近。第一次察覺到異樣，是在一個晚高峰的十字路口。惠洛正準備過馬路，一輛重型卡車突然像失控的野獸般衝向斑馬線。當時徐塵正在馬路對面買水。在卡車即將撞上惠洛的前一秒，旁邊一個等紅燈的上班族剛好因為疲憊打了一個哈欠，眼神放空。徐塵毫不猶豫地切入了那個上班族的時間！</p>
+          <p>世界瞬間凝固。卡車的車輪在柏油路面上摩擦出的煙霧定格在空中，惠洛驚恐放大的瞳孔彷彿一幅靜物畫。徐塵在幾乎凝滯的空氣中狂奔。因為是借用別人的走神時間，他必須承受巨大的物理阻力。空氣在此刻變得像深海的水壓一樣沉重。他拼盡全力跑到惠洛身邊，用力將她推向了安全地帶。</p>
+          <p>當他解除能力，現實時間恢復的瞬間，刺耳的剎車聲和人群的尖叫聲撕裂了天空。惠洛重重地摔在安全島上，卡車擦著她的衣角呼嘯而過，撞在了旁邊的路燈上。惠洛在一陣劇烈的頭暈目眩中醒來，強烈的既視感衝擊著她的腦海。她在夢境般的閃回中看到了徐塵逆著停滯的世界向她狂奔的殘影。從那天起，徐塵寸步不離地守著惠洛。但敵人在暗處，且手段越來越極端。懸疑的陰雲籠罩著這對戀人，每一次呼吸都彷彿在與死神博弈。</p>
+        </div>
+      </section>
+
+      <div class="sakura-divider" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 11 C10 7, 9 4, 11 3 C12 4, 12 4, 13 3 C15 4, 14 7, 12 11 Z M13 12 C16 10, 19 8, 21 10 C20 11, 20 11, 21 12 C20 14, 16 13, 13 12 Z M12 13 C15 15, 17 18, 16 20 C15 19, 15 19, 14 21 C12 21, 11 17, 12 13 Z M11 13 C8 15, 6 18, 7 20 C8 19, 8 19, 9 21 C11 21, 12 17, 11 13 Z M11 12 C8 10, 5 8, 3 10 C4 11, 4 11, 3 12 C4 14, 8 13, 11 12 Z"/></svg>
+      </div>
+
+      <!-- 第三章 -->
+      <section id="ch3" class="chapter-section" data-scene="ch3" data-label="第三章：絕命倒數與時間的深淵">
+        <header class="chapter-head">
+          <div class="chapter-vertical-rule" aria-hidden="true"></div>
+          <span class="chapter-numeral">Chapter III</span>
+          <h2 class="chapter-heading">第三章：絕命倒數與時間的深淵</h2>
+        </header>
+        <div class="chapter-prose">
+          <p>真正的危機，降臨在一個極其平常的黃昏。惠洛被邀請去參加一個在市中心未完工的摩天大樓頂層舉辦的藝術展預展。徐塵因為去取惠洛定制的一條櫻花手鍊而晚到了半個小時。當徐塵趕到那棟大樓的樓下時，他察覺到了不對勁。太安靜了。周圍的工人、安保人員，全都不見了。</p>
+          <p>他撥打惠洛的電話，無人接聽。一種強烈的恐慌攥住了他的心臟。他瘋狂地衝進大樓，順著應急通道一層一層往上爬。當他終於到達頂層的未完工大廳時，眼前的景象讓他如墜冰窟。</p>
+          <p>大廳的中央，惠洛被綁在一張沉重的鋼製椅子上，處於昏迷狀態。在她的胸口，捆綁著一個極其複雜的液體炸彈。炸彈的計時器上，紅色的數字正在無情地跳動：<span class="countdown-inline">00:00:15</span>、<span class="countdown-inline">00:00:14</span>……</p>
+          <p>而真正讓人絕望的，是綁在計時器旁邊的那個裝置——一個連接著惠洛脈搏和重力感應的雙重觸發器。強行解綁、剪錯線、甚至周圍空氣的劇烈震動，都會直接引爆它。這是一個專為「時間竊賊」設計的完美陷阱。清道夫知道徐塵會來，他們用惠洛作餌，逼迫他在絕望中崩潰。</p>
+          <p>徐塵距離惠洛還有三十米的距離。14秒，哪怕他跑得再快，也不可能在爆炸前完成排爆，更何況他根本不懂拆彈。<span class="countdown-inline">00:00:10</span>……惠洛在這個時候緩緩睜開了眼睛。她看到了遠處的徐塵，也看到了自己胸口的數字。出乎意料地，她沒有哭喊，眼中閃過一絲釋然的哀傷。她對著徐塵微微搖了搖頭，口型在說：「走吧，活下去。」</p>
+          <p>徐塵的眼眶瞬間充血，目眥欲裂。他怎麼可能走？<span class="countdown-inline">00:00:03</span>……他需要時間。他需要極其龐大的、近乎無限的時間。但周圍空無一人！沒有任何人在這裡「發呆」供他竊取時間。大廳裡只有他和惠洛。如果惠洛發呆，他可以潛入，但惠洛此刻正處於極度的清醒和恐懼中，大腦根本不可能出現空白期。</p>
+
+          <p class="cinematic-beat">
+            <span class="cinematic-beat-num">00:00:01</span>
+            <span class="cinematic-beat-sub">TEMPORAL SUSPENSION · 500+ TIMELINES MERGED</span>
+          </p>
+
+          <p><span class="countdown-inline">00:00:01</span>……就在炸彈即將引爆的最後一秒，徐塵的瞳孔瞬間放大到了極致，他的精神力像一張瘋狂擴張的巨網，從摩天大樓之巔向著下方的廣場傾瀉而下。他沒有選擇竊取一個人的時間。他做了一件從來沒有任何時間竊賊敢做、也絕對承受不起代價的瘋狂舉動——他同時強行入侵了廣場上超過五百個正在發呆的人的時間線！</p>
+          <p>「轟——」不是爆炸的聲音，而是徐塵腦海中時間法則徹底崩塌的巨響。世界，死寂了。絕對的死寂。炸彈計時器上的「<span class="countdown-inline">00:00:01</span>」在最後一瞬間停住了，那一抹刺眼的紅色光芒甚至還沒來得及完全亮起，就被凍結在了空氣中。</p>
+          <p>徐塵成功了，他把這一秒鐘，拉長到了一個幾乎無限維度的長度。但他立刻感受到了代價。當五百個人的時間線同時壓在一個人身上時，時間流速不再是水，而是變成了世界上最堅硬的固體，或者是極其粘稠的瀝青。徐塵每試圖移動一毫米，都需要付出巨大的體力，並且承受著時間法則帶來反噬的劇烈摩擦。</p>
+          <p>他走向惠洛。這三十米的距離，在現實中可能只需要幾秒，但在此時此地，在他的主觀感知裡，漫長得像是一輩子。第一步邁出，徐塵聽到了自己骨骼發出不堪重負的悲鳴。他的鞋底在與靜止空氣的摩擦中，直接化為了齏粉。他赤著腳踩在粗糙的水泥地上，鮮血還未流出，就被凍結。</p>
+          <p>第二步，第三步……他走得極其緩慢，像是在深海的一萬米之下逆流而行。一年？兩年？還是十年？徐塵已經失去了對主觀時間的判斷。他只知道，為了靠近惠洛，他正在以驚人的速度消耗著自己的生命。因為強行在如此高壓的時間縫隙中活動，他的新陳代謝被扭曲。當他走到大廳中央，距離惠洛還有一半距離時，他原本烏黑的頭髮，從根部開始，一寸寸地變成了灰白，最後化為如雪般的蒼白。</p>
+          <p>他身上的衣服無法承受這種跨越時間維度的磨損，纖維開始解體，像灰燼一樣從他身上剝落，消散在虛無中。他變得赤裸，就像一個剛降生於世的嬰兒，又像一個走向生命終點的老者。他終於來到了惠洛的面前。惠洛的眼角還掛著一滴未能落下的眼淚。她的眼神定格在絕望與愛意交織的那一瞬。</p>
+          <p>徐塵伸出那雙已經變得蒼老、布滿細紋的手，輕輕撫摸了一下她的臉頰。「別怕，我來了。」他在死寂的心裡默默說道。</p>
+          <p>隨後的主觀「歲月」裡，徐塵像一個苦行僧，在炸彈前坐了下來。他無法強行拆除，因為一旦他離開這個狀態，哪怕微小的力道也會引爆它。他唯一能做的，就是利用這漫長到令人發瘋的時間，去一點點地、以原子級別的精度，去破壞炸彈的機械結構。他用隨手找到的、極其微小的鐵絲，一點點地在粘稠的時間裡挪動，去卡死那個觸發器。這是一個枯燥、痛苦、足以讓人精神崩潰的過程。徐塵在這個靜止的世界裡，獨自度過了主觀上的幾十年。他陪著定格的惠洛看了幾萬次同樣角度的黃昏落日。他忘記了說話，忘記了疲憊，腦海裡只剩下一個信念：救她。</p>
+          <p>當他終於將最後一根關鍵的導線在靜止狀態下切斷，並用一塊金屬徹底卡死重力感應裝置的那一刻，徐塵已經耗盡了所有的精力。他看著依然閉著眼睛、安全無恙的惠洛，嘴角扯出一個無比疲憊但溫柔的笑容。但他知道，自己回不去了。同時盜取五百個人的時間，強行拉長幾十年，這打破了宇宙最底層的法則。他不僅透支了生命，也徹底失去了在「現實時間」中的錨點。他的身體開始變淡，周圍的空間開始扭曲、坍塌。「再見了，惠洛。」他在最後一刻，用盡全力在惠洛被定格的手心裡，用指甲輕輕劃下了一朵櫻花的輪廓。隨後，巨大的黑暗吞沒了他。</p>
+        </div>
+      </section>
+
+      <div class="sakura-divider" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 11 C10 7, 9 4, 11 3 C12 4, 12 4, 13 3 C15 4, 14 7, 12 11 Z M13 12 C16 10, 19 8, 21 10 C20 11, 20 11, 21 12 C20 14, 16 13, 13 12 Z M12 13 C15 15, 17 18, 16 20 C15 19, 15 19, 14 21 C12 21, 11 17, 12 13 Z M11 13 C8 15, 6 18, 7 20 C8 19, 8 19, 9 21 C11 21, 12 17, 11 13 Z M11 12 C8 10, 5 8, 3 10 C4 11, 4 11, 3 12 C4 14, 8 13, 11 12 Z"/></svg>
+      </div>
+
+      <!-- 第四章 -->
+      <section id="ch4" class="chapter-section" data-scene="ch4" data-label="第四章：黑沙灘的重逢">
+        <header class="chapter-head">
+          <div class="chapter-vertical-rule" aria-hidden="true"></div>
+          <span class="chapter-numeral">Chapter IV</span>
+          <h2 class="chapter-heading">第四章：黑沙灘的重逢</h2>
+        </header>
+        <div class="chapter-prose">
+          <p>海風依舊呼嘯。時間線重新閉合，回到了楔子的那一幕。</p>
+          <p>徐塵赤裸著身體，滿頭白髮，孤零零地站在冰冷、粗糙的黑沙灘上。這裡是時間的垃圾場，是所有被篡改、被遺棄的時間最終流放的深淵。沒有過去，沒有未來，只有永恆的靜止與虛無。</p>
+          <p>他的記憶像被格式化了一樣乾淨，他不記得那場驚心動魄的拆彈，不記得那跨越幾十年的孤寂，甚至不記得自己的名字。可是，當他看到遠處那個模糊的影子時，心臟那處空洞的地方，突然開始劇烈地跳動起來，疼得他幾乎要彎下腰。那個影子正在向他奔跑。起初很慢，因為黑沙灘的沙礫太軟太滑。但她跑得非常決絕，跌倒了又爬起來，白色的裙角沾滿了黑色的沙泥。</p>
+          <p>隨著距離的拉近，徐塵看清了她的臉。那是一個極其美麗的女人，滿臉是淚，眼神中卻閃爍著某種瘋狂的執著和失而復得的狂喜。是惠洛。</p>
+          <p>在現實世界裡，當那一秒鐘終於過去，時間恢復流動。炸彈沒有爆炸。惠洛從椅子上掙脫，周圍空無一人。只有她手心裡那道有些發紅的、櫻花形狀的劃痕，在隱隱作痛。憑借著作為「敏感者」最強烈的既視感和靈魂深處的羈絆，惠洛在接下來的幾年裡，踏遍了世界的每一個角落，去尋找那個在她的夢裡、在時間的縫隙裡，用漫長歲月救了她一命的白髮男人。</p>
+          <p>最終，通過夢境中反復出現的黑白畫面指引，她來到了冰島的 Reynisfjara 黑沙灘——這裡，曾是徐塵在熱戀時對她許諾過，卻一直沒來得及帶她來的地方。這裡獨特的磁場與時間的盡頭產生了某種奇妙的共振。</p>
+          <p id="ch4-midpoint">惠洛終於跑到了徐塵的面前。看著眼前這個赤身裸體、滿頭白髮、眼神迷茫的男人，惠洛沒有絲毫的猶豫和恐懼。她脫下自己寬大的外套，溫柔而堅定地披在徐塵冰冷的身上，將他緊緊地抱住。</p>
+          <p>「你是誰？」徐塵的聲音沙啞，帶著一絲防備，但他卻奇蹟般地沒有推開這個陌生的女人。她的擁抱，讓他感到一種刻骨銘心的熟悉和安全。</p>
+          <p>惠洛把頭埋在徐塵的胸口，聽著他沉穩的心跳，淚水瞬間決堤，打濕了徐塵蒼白的胸膛。「沒關係，你不記得沒關係。」惠洛抬起頭，伸手輕輕撫摸著他如雪的白髮，眼神溫柔得彷彿能融化這片黑沙灘上的萬年寒冰。「你曾用漫長的歲月，在時間的縫隙裡偷偷愛我、救我。」</p>
+          <p>惠洛踮起腳尖，將嘴唇印在徐塵那雙依然因為時間反噬而微微顫抖的唇上。</p>
+          <p>「現在，該換我用我剩下的一生，在正常的時間裡，重新認識你，光明正大地愛你。」</p>
+          <p>海風的轟鳴聲似乎在這一刻溫柔了下來。鉛灰色的雲層裂開了一道縫隙，一縷金色的陽光穿透雲層，灑在了這片象徵著死亡與放逐的黑沙灘上，也灑在了緊緊相擁的兩人身上。</p>
+          <p>偉大的愛情，從來不會被時間打敗。哪怕記憶被抹除，哪怕流放到時間的盡頭，靈魂的既視感，依然會指引他們，找到彼此。</p>
+        </div>
+      </section>
+
+      <!-- Ending Colophon -->
+      <footer class="colophon">
+        <svg class="colophon-sakura" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M50 47 C43 32, 39 17, 47 12 C50 17, 50 17, 53 12 C61 17, 57 32, 50 47 Z" />
+          <path d="M52 49 C66 39, 79 33, 86 40 C82 45, 82 45, 88 48 C84 57, 69 55, 52 49 Z" />
+          <path d="M51 52 C64 62, 74 75, 67 84 C62 80, 62 80, 60 87 C50 86, 48 70, 51 52 Z" />
+          <path d="M49 52 C36 62, 26 75, 33 84 C38 80, 38 80, 40 87 C50 86, 52 70, 49 52 Z" />
+          <path d="M48 49 C34 39, 21 33, 14 40 C18 45, 18 45, 12 48 C16 57, 31 55, 48 49 Z" />
+          <circle cx="50" cy="50" r="2.6" fill="currentColor" fill-opacity="0.35" />
+        </svg>
+        <div class="colophon-fin">全文完 · Fin.</div>
+        <div class="colophon-credit">Written by Ghost Bean</div>
+        <div class="colophon-actions">
+          <button id="copy-url-btn" class="colophon-btn" type="button">複製作品連結</button>
+          <button id="reread-btn" class="colophon-btn" type="button">回到楔子重讀</button>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <!-- Discreet Poetic Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       1. State & LocalStorage Persistence
+       ========================================================================== */
+    const STORAGE_KEY = "ghostbean_time_thief_microsite_v2";
+
+    const state = {
+      theme: "obsidian",     // obsidian | bookstore | slate
+      fontSize: 18,          // 16 | 18 | 20 | 22
+      lineHeight: 2.05,      // 1.9 | 2.15 (default 2.05)
+      indent: true,          // true (2em) | false
+      particles: true,       // true | false
+      timeFrozen: false,
+      soundOn: false,
+      activeScene: "prologue", // prologue | ch1 | ch2 | ch3 | ch4
+      savedScrollY: 0
+    };
+
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (["obsidian", "bookstore", "slate"].includes(data.theme)) state.theme = data.theme;
+        if ([16, 18, 20, 22].includes(data.fontSize)) state.fontSize = data.fontSize;
+        if (typeof data.lineHeight === "number") state.lineHeight = data.lineHeight;
+        if (typeof data.indent === "boolean") state.indent = data.indent;
+        if (typeof data.particles === "boolean") state.particles = data.particles;
+        if (typeof data.savedScrollY === "number" && data.savedScrollY > 240) {
+          state.savedScrollY = data.savedScrollY;
+        }
+      } catch (e) {
+        // Ignore storage errors gracefully
+      }
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          theme: state.theme,
+          fontSize: state.fontSize,
+          lineHeight: state.lineHeight,
+          indent: state.indent,
+          particles: state.particles,
+          savedScrollY: window.scrollY
+        }));
+      } catch (e) {}
+    }
+
+    /* ==========================================================================
+       2. Poetic Toast Helper
+       ========================================================================== */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    /* ==========================================================================
+       3. Dynamic Chapter-Aware Atmosphere Canvas + Smooth Time Freeze
+       ========================================================================== */
+    const canvas = document.getElementById("atmosphere-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let velocityFactor = 1.0;
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seedParticles();
+    }
+
+    function seedParticles() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const count = Math.min(95, Math.max(42, Math.floor(w / 15)));
+      particles = Array.from({ length: count }, (_, i) => ({
+        x: Math.random() * (w + 160) - 80,
+        y: Math.random() * h,
+        r: 1 + Math.random() * 2.2,
+        len: 10 + Math.random() * 16,
+        speed: 0.6 + Math.random() * 1.4,
+        drift: (Math.random() - 0.5) * 0.45,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.22 + Math.random() * 0.5,
+        isSakura: i % 5 === 0
+      }));
+    }
+
+    function animateCanvas(ts) {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      // Smoothly interpolate velocity to 0.002 when frozen, or back to 1.0
+      const targetVel = state.timeFrozen ? 0.002 : 1.0;
+      velocityFactor += (targetVel - velocityFactor) * 0.12;
+
+      if (state.particles) {
+        const isLight = state.theme === "bookstore";
+        const baseRGB = isLight ? "76, 72, 66" : "215, 224, 236";
+        const sakuraRGB = isLight ? "196, 107, 130" : "232, 165, 181";
+        const scene = state.activeScene;
+
+        for (const p of particles) {
+          if (scene === "ch1") {
+            // Fine diagonal rain streaks
+            const vy = (5.2 + p.speed * 3.2) * velocityFactor;
+            const vx = -vy * 0.2;
+            p.x += vx;
+            p.y += vy;
+            if (p.y > h + 24) { p.y = -20; p.x = Math.random() * (w + 180) - 40; }
+
+            if (state.timeFrozen) {
+              // Suspended crystal droplet
+              const glint = 0.5 + 0.5 * Math.sin(ts * 0.003 + p.phase);
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(${baseRGB}, ${0.45 + glint * 0.4})`;
+              ctx.fill();
+            } else {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p.x - p.len * 0.2, p.y + p.len);
+              ctx.strokeStyle = `rgba(${baseRGB}, ${p.alpha * 0.8})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          } else if (scene === "ch2") {
+            // Gentle snowflakes mixed with subtle translucent sakura petals
+            p.y += (0.55 + p.speed * 0.55) * velocityFactor;
+            p.x += (Math.sin(ts * 0.0008 + p.phase) * 0.4 + p.drift) * velocityFactor;
+            if (p.y > h + 16) { p.y = -14; p.x = Math.random() * w; }
+
+            if (p.isSakura) {
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.phase + ts * 0.0004 * velocityFactor);
+              ctx.beginPath();
+              ctx.ellipse(0, 0, 3.6, 1.8, 0, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(${sakuraRGB}, ${p.alpha * 0.85})`;
+              ctx.fill();
+              ctx.restore();
+            } else {
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(${baseRGB}, ${p.alpha * 0.75})`;
+              ctx.fill();
+            }
+          } else if (scene === "ch3") {
+            // Heavy, slow-moving suspended particles
+            p.y -= (0.12 + p.speed * 0.08) * velocityFactor;
+            p.x += Math.sin(ts * 0.0004 + p.phase) * 0.12 * velocityFactor;
+            if (p.y < -12) { p.y = h + 12; p.x = Math.random() * w; }
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * 1.1, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${baseRGB}, ${p.alpha * 0.55})`;
+            ctx.fill();
+          } else {
+            // Prologue & Ch4: Slow drifting volcanic ash & cold sea mist
+            p.y -= (0.18 + p.speed * 0.16) * velocityFactor;
+            p.x += (0.22 + p.drift * 0.5) * velocityFactor;
+            if (p.y < -14) { p.y = h + 14; p.x = Math.random() * w; }
+            if (p.x > w + 14) p.x = -14;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${baseRGB}, ${p.alpha * 0.45})`;
+            ctx.fill();
+          }
+        }
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+
+    /* ==========================================================================
+       4. Pure Web Audio API Ambient Soundscape (Offline, Zero External Files)
+       ========================================================================== */
+    class AmbientSoundscape {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.lowpass = null;
+        this.noiseSrc = null;
+        this.lfo = null;
+        this.tickTimer = null;
+        this.running = false;
+      }
+
+      init() {
+        if (this.ctx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        this.ctx = new AudioCtx();
+
+        this.lowpass = this.ctx.createBiquadFilter();
+        this.lowpass.type = "lowpass";
+        this.lowpass.frequency.value = state.timeFrozen ? 210 : 1200;
+
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.value = 0.0001;
+
+        this.lowpass.connect(this.masterGain);
+        this.masterGain.connect(this.ctx.destination);
+      }
+
+      createPinkNoiseBuffer(seconds = 4) {
+        const sr = this.ctx.sampleRate;
+        const len = sr * seconds;
+        const buf = this.ctx.createBuffer(1, len, sr);
+        const out = buf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + w * 0.0555179;
+          b1 = 0.99332 * b1 + w * 0.0750759;
+          b2 = 0.96900 * b2 + w * 0.1538520;
+          b3 = 0.86650 * b3 + w * 0.3104856;
+          b4 = 0.55000 * b4 + w * 0.5329522;
+          b5 = -0.7616 * b5 - w * 0.0168980;
+          out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.04;
+          b6 = w * 0.115926;
+        }
+        return buf;
+      }
+
+      start() {
+        this.init();
+        if (this.ctx.state === "suspended") this.ctx.resume();
+        if (this.running) return;
+        this.running = true;
+
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.createPinkNoiseBuffer(4);
+        src.loop = true;
+
+        // Gentle wave-like swell modulation
+        const lfo = this.ctx.createOscillator();
+        lfo.type = "sine";
+        lfo.frequency.value = 0.12;
+        const lfoGain = this.ctx.createGain();
+        lfoGain.gain.value = 180;
+        lfo.connect(lfoGain);
+        lfoGain.connect(this.lowpass.frequency);
+
+        src.connect(this.lowpass);
+        src.start();
+        lfo.start();
+        this.noiseSrc = src;
+        this.lfo = lfo;
+
+        this.masterGain.gain.setTargetAtTime(0.32, this.ctx.currentTime, 0.4);
+        this.tickTimer = setInterval(() => this.playClockTick(), 1000);
+      }
+
+      stop() {
+        if (!this.running || !this.ctx) return;
+        this.running = false;
+        clearInterval(this.tickTimer);
+        this.masterGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.2);
+        const s = this.noiseSrc;
+        const l = this.lfo;
+        setTimeout(() => {
+          try { s && s.stop(); l && l.stop(); } catch (e) {}
+        }, 450);
+        this.noiseSrc = null;
+        this.lfo = null;
+      }
+
+      playClockTick() {
+        if (!this.running || state.timeFrozen || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(1400, now);
+        osc.frequency.exponentialRampToValueAtTime(380, now + 0.022);
+        g.gain.setValueAtTime(0.075, now);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+        osc.connect(g);
+        g.connect(this.masterGain);
+        osc.start(now);
+        osc.stop(now + 0.035);
+      }
+
+      updateFreezeFilter() {
+        if (!this.lowpass || !this.ctx) return;
+        const freq = state.timeFrozen ? 210 : 1200;
+        this.lowpass.frequency.setTargetAtTime(freq, this.ctx.currentTime, 0.28);
+      }
+    }
+
+    const soundscape = new AmbientSoundscape();
+
+    /* ==========================================================================
+       5. Clock, Time Freeze Toggle & Chapter Sync
+       ========================================================================== */
+    function updateClocks() {
+      const barClock = document.getElementById("bar-clock");
+      const coverClock = document.getElementById("cover-clock");
+
+      if (state.timeFrozen) {
+        barClock.textContent = "00:00:01 · FROZEN";
+        coverClock.textContent = "00:00:01 · FROZEN";
+        return;
+      }
+
+      if (state.activeScene === "ch3") {
+        barClock.textContent = "00:00:01 · FROZEN";
+      } else {
+        const d = new Date();
+        const pad = n => String(n).padStart(2, "0");
+        const str = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+        barClock.textContent = str;
+        coverClock.textContent = str;
+      }
+    }
+
+    function toggleTimeFreeze() {
+      state.timeFrozen = !state.timeFrozen;
+      document.body.classList.toggle("time-frozen", state.timeFrozen);
+
+      const btn = document.getElementById("freeze-toggle-btn");
+      const lbl = document.getElementById("freeze-label");
+      btn.setAttribute("aria-pressed", String(state.timeFrozen));
+      lbl.textContent = state.timeFrozen ? "恢復時間流動" : "進入時間縫隙";
+
+      updateClocks();
+      soundscape.updateFreezeFilter();
+
+      showToast(
+        state.timeFrozen
+          ? "已進入時間縫隙 · 世界流速趨近於零"
+          : "現實時間已恢復流動"
+      );
+    }
+
+    /* ==========================================================================
+       6. Apply Preferences & UI Controls
+       ========================================================================== */
+    function applyPrefs() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.documentElement.style.setProperty("--reader-size", `${state.fontSize}px`);
+      document.documentElement.style.setProperty("--reader-line-height", String(state.lineHeight));
+      document.documentElement.style.setProperty("--reader-indent", state.indent ? "2em" : "0");
+      document.body.classList.toggle("particles-off", !state.particles);
+
+      document.querySelectorAll("[data-theme-opt]").forEach(b => b.classList.toggle("active", b.dataset.themeOpt === state.theme));
+      document.querySelectorAll("[data-size-opt]").forEach(b => b.classList.toggle("active", Number(b.dataset.sizeOpt) === state.fontSize));
+      document.querySelectorAll("[data-lh-opt]").forEach(b => b.classList.toggle("active", Number(b.dataset.lhOpt) === state.lineHeight));
+      document.querySelectorAll("[data-indent-opt]").forEach(b => b.classList.toggle("active", (b.dataset.indentOpt === "on") === state.indent));
+      document.querySelectorAll("[data-particles-opt]").forEach(b => b.classList.toggle("active", (b.dataset.particlesOpt === "on") === state.particles));
+
+      const resumeBtn = document.getElementById("resume-reading-btn");
+      resumeBtn.classList.toggle("visible", state.savedScrollY > 240);
+    }
+
+    /* ==========================================================================
+       7. Scroll Progress, Auto-Hiding Top Bar & Chapter Observer
+       ========================================================================== */
+    let lastScrollY = 0;
+    let scrollSaveTimer = null;
+
+    function handleScroll() {
+      const y = window.scrollY;
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
+      document.getElementById("reading-progress").style.width = `${pct}%`;
+
+      // Auto-hide top bar on downward scroll, reveal on upward scroll
+      const topBar = document.getElementById("top-bar");
+      if (y > 140 && y > lastScrollY + 6) {
+        topBar.classList.add("bar-hidden");
+      } else if (y < lastScrollY - 4 || y <= 140) {
+        topBar.classList.remove("bar-hidden");
+      }
+      lastScrollY = y;
+
+      // Chapter 4 midpoint golden dawn sunbeam trigger
+      const midpointEl = document.getElementById("ch4-midpoint");
+      if (midpointEl) {
+        const rect = midpointEl.getBoundingClientRect();
+        document.body.classList.toggle("dawn-bloom", rect.top < window.innerHeight * 0.65);
+      }
+
+      clearTimeout(scrollSaveTimer);
+      scrollSaveTimer = setTimeout(savePrefs, 350);
+    }
+
+    function setupSceneObserver() {
+      const sections = document.querySelectorAll("[data-scene]");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const scene = entry.target.dataset.scene;
+              const label = entry.target.dataset.label;
+              state.activeScene = scene;
+
+              document.body.classList.remove("scene-prologue", "scene-ch1", "scene-ch2", "scene-ch3", "scene-ch4");
+              document.body.classList.add(`scene-${scene}`);
+              document.getElementById("bar-chapter-label").textContent = label;
+
+              document.querySelectorAll(".toc-link").forEach(link => {
+                link.classList.toggle("active", link.dataset.target === entry.target.id);
+              });
+
+              updateClocks();
+            }
+          });
+        },
+        { rootMargin: "-30% 0px -55% 0px", threshold: 0 }
+      );
+
+      sections.forEach(sec => observer.observe(sec));
+    }
+
+    /* ==========================================================================
+       8. Clipboard Copy Helper (iFrame & Safari Safe)
+       ========================================================================== */
+    function copyPageURL() {
+      const url = window.location.href;
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("已複製作品連結");
+      } catch (e) {
+        showToast("請從瀏覽器網址列複製連結");
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* ==========================================================================
+       9. Initialization & Event Listeners
+       ========================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      loadPrefs();
+      applyPrefs();
+      resizeCanvas();
+      requestAnimationFrame(animateCanvas);
+      setupSceneObserver();
+
+      updateClocks();
+      setInterval(updateClocks, 1000);
+
+      const backdrop = document.getElementById("overlay-backdrop");
+      const tocDrawer = document.getElementById("toc-drawer");
+      const settingsPanel = document.getElementById("settings-panel");
+
+      function closeOverlays() {
+        tocDrawer.classList.remove("open");
+        settingsPanel.classList.remove("open");
+        backdrop.classList.remove("open");
+      }
+
+      document.getElementById("toc-open-btn").addEventListener("click", () => {
+        settingsPanel.classList.remove("open");
+        tocDrawer.classList.add("open");
+        backdrop.classList.add("open");
+      });
+
+      document.getElementById("toc-close-btn").addEventListener("click", closeOverlays);
+      backdrop.addEventListener("click", closeOverlays);
+
+      document.getElementById("settings-open-btn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !settingsPanel.classList.contains("open");
+        closeOverlays();
+        if (willOpen) {
+          settingsPanel.classList.add("open");
+          backdrop.classList.add("open");
+        }
+      });
+
+      document.querySelectorAll(".toc-link").forEach(link => {
+        link.addEventListener("click", () => closeOverlays());
+      });
+
+      // Time Freeze triggers
+      document.getElementById("freeze-toggle-btn").addEventListener("click", toggleTimeFreeze);
+      document.getElementById("cover-clock").addEventListener("click", toggleTimeFreeze);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "t" || e.key === "T") {
+          if (document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+            toggleTimeFreeze();
+          }
+        } else if (e.key === "Escape") {
+          closeOverlays();
+        }
+      });
+
+      // Sound toggle
+      document.getElementById("sound-toggle-btn").addEventListener("click", () => {
+        state.soundOn = !state.soundOn;
+        const btn = document.getElementById("sound-toggle-btn");
+        const icon = document.getElementById("sound-icon");
+        btn.classList.toggle("active", state.soundOn);
+        btn.setAttribute("aria-pressed", String(state.soundOn));
+        icon.textContent = state.soundOn ? "🔊" : "🔇";
+
+        if (state.soundOn) {
+          soundscape.start();
+          showToast("環境聲景已開啟");
+        } else {
+          soundscape.stop();
+          showToast("環境聲景已靜音");
+        }
+      });
+
+      // Cover & Colophon buttons
+      document.getElementById("start-reading-btn").addEventListener("click", () => {
+        document.getElementById("prologue").scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("resume-reading-btn").addEventListener("click", () => {
+        window.scrollTo({ top: state.savedScrollY, behavior: "smooth" });
+      });
+
+      document.getElementById("copy-url-btn").addEventListener("click", copyPageURL);
+      document.getElementById("reread-btn").addEventListener("click", () => {
+        document.getElementById("prologue").scrollIntoView({ behavior: "smooth" });
+      });
+
+      // Settings panel options
+      document.querySelectorAll("[data-theme-opt]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.theme = btn.dataset.themeOpt;
+          applyPrefs();
+          savePrefs();
+        });
+      });
+
+      document.querySelectorAll("[data-size-opt]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.fontSize = Number(btn.dataset.sizeOpt);
+          applyPrefs();
+          savePrefs();
+        });
+      });
+
+      document.querySelectorAll("[data-lh-opt]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.lineHeight = Number(btn.dataset.lhOpt);
+          applyPrefs();
+          savePrefs();
+        });
+      });
+
+      document.querySelectorAll("[data-indent-opt]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.indent = btn.dataset.indentOpt === "on";
+          applyPrefs();
+          savePrefs();
+        });
+      });
+
+      document.querySelectorAll("[data-particles-opt]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.particles = btn.dataset.particlesOpt === "on";
+          applyPrefs();
+          savePrefs();
+        });
+      });
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+      window.addEventListener("resize", resizeCanvas);
+    });
+  </script>
+</body>
+</html>
